@@ -43,19 +43,19 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: 'Email',
-      value: 'info@techlearn.edu',
-      link: 'mailto:info@techlearn.edu',
+      value: 'ratnatutorial2@gmail.com',
+      link: 'mailto:ratnatutorial2@gmail.com',
     },
     {
       icon: Phone,
       title: 'Phone',
-      value: '+1 (555) 123-4567',
-      link: 'tel:+15551234567',
+      value: '+91 9505741564',
+      link: 'tel:+91 9505741564',
     },
     {
       icon: MapPin,
       title: 'Address',
-      value: '123 Tech Street, Silicon Valley, CA 94025',
+      value: 'Gachibowli, Hyderabad, Telangana, 500081',
       link: null,
     },
   ];
@@ -67,7 +67,7 @@ export default function ContactPage() {
         <div className="container text-center space-y-6">
           <Badge variant="secondary" className="w-fit mx-auto">Get In Touch</Badge>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-            Contact <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Us</span>
+            Contact <span className="bg-gradient-to-r from-primary to-accent bg-clip-text ">Us</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Have questions about our courses? We're here to help you start your learning journey.

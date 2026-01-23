@@ -4,6 +4,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useGetInstituteInfo } from '@/hooks/useQueries';
 import { Target, Users, BookOpen, Award, TrendingUp, Heart } from 'lucide-react';
 
+// --- IMAGE IMPORT ---
+// Direct string paths work avvavu. Manam import cheyyali.
+// NOTE: Neeku separate 'about-img.png' unte daani peru ikkada pettu. 
+// Present nenu 'hero-image.jpg' vadutunnanu (endukante adi guarantee ga undi kabatti).
+import aboutImg from '../assets/about-img.png'; 
+
 export default function AboutPage() {
   const { data: instituteInfo, isLoading } = useGetInstituteInfo();
 
@@ -24,25 +30,25 @@ export default function AboutPage() {
       icon: Target,
       title: 'Our Mission',
       content: instituteInfo?.mission || '',
-      color: 'text-chart-1',
+      color: 'text-blue-600', // Changed to Blue theme
     },
     {
       icon: BookOpen,
       title: 'Teaching Approach',
       content: instituteInfo?.teachingApproach || '',
-      color: 'text-chart-2',
+      color: 'text-purple-600', // Changed to Purple theme
     },
     {
       icon: Users,
       title: 'Team Expertise',
       content: instituteInfo?.teamExpertise || '',
-      color: 'text-chart-3',
+      color: 'text-indigo-600', // Changed to Indigo theme
     },
     {
       icon: TrendingUp,
       title: 'Our Background',
       content: instituteInfo?.background || '',
-      color: 'text-chart-4',
+      color: 'text-pink-600', // Changed to Pink theme
     },
   ];
 
@@ -67,14 +73,14 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 py-16 md:py-24">
+      <section className="bg-gradient-to-br from-blue-50 via-white to-purple-50 py-16 md:py-24">
         <div className="container">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <Badge variant="secondary" className="w-fit">About Us</Badge>
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
                 Empowering the Next Generation of{' '}
-                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                   Tech Professionals
                 </span>
               </h1>
@@ -83,10 +89,12 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="relative">
+              {/* FIXED IMAGE SOURCE */}
+              {/* Ikkada manam import chesina variable vadutunnam */}
               <img
-                src="/assets/generated/about-us.dim_600x400.jpg"
+                src={aboutImg}
                 alt="About TechLearn Institute"
-                className="rounded-lg shadow-2xl"
+                className="rounded-lg shadow-2xl w-full object-cover"
               />
             </div>
           </div>
@@ -99,10 +107,10 @@ export default function AboutPage() {
           {sections.map((section, index) => {
             const Icon = section.icon;
             return (
-              <Card key={index} className="hover:shadow-lg transition-shadow">
+              <Card key={index} className="hover:shadow-lg transition-shadow border-none shadow-sm bg-slate-50/50">
                 <CardHeader>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
                       <Icon className={`h-5 w-5 ${section.color}`} />
                     </div>
                     <CardTitle>{section.title}</CardTitle>
@@ -118,7 +126,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="bg-muted/50 py-16 md:py-24">
+      <section className="bg-slate-50 py-16 md:py-24">
         <div className="container">
           <div className="text-center space-y-4 mb-12">
             <Badge variant="secondary" className="w-fit mx-auto">Our Values</Badge>
@@ -132,10 +140,10 @@ export default function AboutPage() {
             {values.map((value, index) => {
               const Icon = value.icon;
               return (
-                <Card key={index} className="text-center">
+                <Card key={index} className="text-center hover:border-blue-200 transition-colors">
                   <CardHeader>
-                    <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <Icon className="h-6 w-6 text-primary" />
+                    <div className="mx-auto w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
+                      <Icon className="h-6 w-6 text-blue-600" />
                     </div>
                     <CardTitle>{value.title}</CardTitle>
                     <CardDescription>{value.description}</CardDescription>
@@ -157,7 +165,7 @@ export default function AboutPage() {
             { value: '3', label: 'Specialized Programs' },
           ].map((stat, index) => (
             <div key={index} className="text-center space-y-2">
-              <div className="text-4xl md:text-5xl font-bold text-primary">{stat.value}</div>
+              <div className="text-4xl md:text-5xl font-bold text-blue-600">{stat.value}</div>
               <div className="text-sm text-muted-foreground">{stat.label}</div>
             </div>
           ))}

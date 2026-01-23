@@ -55,7 +55,7 @@ export default function CoursesPage() {
         <div className="container text-center space-y-6">
           <Badge variant="secondary" className="w-fit mx-auto">Our Training Programs</Badge>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-            Explore Our <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Courses</span>
+            Explore Our <span className="bg-gradient-to-r from-primary to-accent bg-clip-text ">Courses</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Industry-relevant training programs designed to make you job-ready. Learn from experts and build real-world projects.
