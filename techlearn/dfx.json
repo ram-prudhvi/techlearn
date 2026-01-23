@@ -1,0 +1,26 @@
+{
+  "canisters": {
+    "techlearn_backend": {
+      "main": "src/techlearn_backend/main.mo",
+      "type": "motoko"
+    },
+    "techlearn_frontend": {
+      "dependencies": [
+        "techlearn_backend"
+      ],
+      "source": [
+        "src/techlearn_frontend/dist"
+      ],
+      "type": "assets",
+      "workspace": "techlearn_frontend"
+    }
+  },
+  "defaults": {
+    "build": {
+      "args": "",
+      "packtool": ""
+    }
+  },
+  "output_env_file": ".env",
+  "version": 1
+}
